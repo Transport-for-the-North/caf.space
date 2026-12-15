@@ -15,14 +15,11 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+import localisation
 
 from caf.space.zone_translation import ZoneTranslation
-from caf.space.zone_correspondence import read_zone_shapefiles
-import localisation
 from caf.space.inputs import (
-    LowerZoneSystemInfo,
     TransZoneSystemInfo,
-    ZoneSystemInfo,
     ZoningTranslationInputs,
 )
 
@@ -144,7 +141,7 @@ new_lookup = ZoneTranslation(config).spatial_translation()
 remaining_problems = _check_nested(new_lookup, LOCAL_NAME, REFERENCE_NAME)
 
 if remaining_problems is None:
-    print("No problems found, fully nested." "Continuing with composite zone creation.")
+    print("No problems found, fully nested. Continuing with composite zone creation.")
 else:
     remaining_problems.write(Path(new_zones_path.parent) / "remaining_problems.csv")
     sys.exit(
@@ -162,7 +159,6 @@ comparison = (
     >= new_lookup[f"{REFERENCE_NAME}_to_{LOCAL_NAME}"]
 )
 
-# TODO: adapt this bit to be more dynamic/usable
 composite_gdf = pd.concat(
     [
         normits_gdf.loc[
