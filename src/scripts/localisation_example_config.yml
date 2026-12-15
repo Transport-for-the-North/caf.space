@@ -1,7 +1,9 @@
+# Core zoning folder to store shapefiles for use in other scripts
 core_zoning_path: I:\Data\Zoning Systems\core_zoning
 output_path: C:\output
-output_format: gpkg
-# or shp
+# Optional output format, defaults to shapefile for use in caf.space
+output_format: shp
+
 
 # This needs to be based on the zone system for boundary_zones (below)
 localisation_area:
@@ -33,7 +35,7 @@ zone_systems:
     shapefile: path/to/gis
     id_col: zone_id
 
-  ## Optional ##
+  #### Optional ####
   # Target zone system (normits landuse zones) for creating final lookup
   target_zones:
     name: LSOA
@@ -61,7 +63,7 @@ zone_systems:
   # Also requires the tld_lookup below
   tld_zones:
     name: normits
-    shapefile: D:\normits\data\lookups\input\NorMITs_zoning_v3.3.shp
+    shapefile: path/to/gis
     id_col: normits_id
 
   ## Optional CENTROIDS ##
@@ -83,7 +85,7 @@ zone_systems:
     shapefile: path/to/gis
     id_col: OA21CD
 
-# Zoning id to name lookup (optional), has cols zone_id and zone_name
+# Zoning id to name lookup (optional), has cols zone_id and zone_name (needed for lookup_additionals)
 zone_lookup:
   name: LSOA
   csv: path/to/lookup.csv
