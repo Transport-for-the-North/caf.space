@@ -649,9 +649,11 @@ def create_tld_lookup(
         ].idxmax()
         selection = local_to_normits_lookup.loc[selection_idx].reset_index(drop=True)
 
-        if len(selection) != len(local_zs.zones):
+        local_zones = gpd.read_file(local_zs.shapefile)
+
+        if len(selection) != len(local_zones):
             print("There are ids in the zone system that were not matched to a NorMITs zone.")
-            missing_ids = set(local_zs.zones["zone_id"].astype(str)) - set(
+            missing_ids = set(local_zones["zone_id"].astype(str)) - set(
                 local_to_normits_lookup[f"{local_zs.name}_id"].astype(str)
             )
             missing_ids = sorted(missing_ids)
