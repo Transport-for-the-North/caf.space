@@ -133,9 +133,9 @@ class ZoneLookup:
 class _Config(ctk.BaseConfig):
     """Config for running localisation zoning script."""
 
-    core_zoning_path: pydantic.DirectoryPath
+    core_zoning_path: pydantic.DirectoryPath | None = pathlib.Path("I:/Data/Zoning Systems/core_zoning")
     output_path: pydantic.DirectoryPath
-    output_format: FileFormat
+    output_format: FileFormat | None  = FileFormat.SHAPEFILE  # this should be shapefile for use in caf.space
     localisation_area: Area
     zone_systems: ZoneSystems
     lookup_additionals: Lookup | None = None
@@ -143,12 +143,18 @@ class _Config(ctk.BaseConfig):
     tld_lookup: Lookup | None = None
 
     @functools.cached_property
-    def output_folder(self) -> pathlib.Path:
+    def localisation_folder(self) -> pathlib.Path:
+        """Folder for the localisation area."""
+        folder = self.output_path / f"{self.localisation_area.area_name}_localisation"
+        folder.mkdir(parents=True, exist_ok=True)
+        return folder
+
+    @functools.cached_property
+    def zones_folder(self) -> pathlib.Path:
         """Folder to save outputs to."""
         folder = (
-            self.output_path
+            self.localisation_folder
             / "zones"
-            / f"{self.localisation_area.area_name}_localisation_zones"
         )
         folder.mkdir(parents=True, exist_ok=True)
         return folder
@@ -164,9 +170,8 @@ class _Config(ctk.BaseConfig):
     def lookup_folder(self) -> pathlib.Path:
         """Folder to save lookup outputs to."""
         folder = (
-            self.output_path
+            self.localisation_folder
             / "lookups"
-            / f"{self.localisation_area.area_name}_localisation_lookups"
         )
         folder.mkdir(parents=True, exist_ok=True)
         return folder
@@ -730,7 +735,7 @@ def main() -> None:
     """Produce new zone system for normits localisation."""
     parameters = _Config.load_yaml(_CONFIG_FILE)
     details = ctk.ToolDetails(_NAME, "0.1.0")
-    log_file = pathlib.Path(parameters.output_folder / f"{_NAME}.log")
+    log_file = pathlib.Path(parameters.localisation_folder / f"{_NAME}.log")
 
     with ctk.LogHelper(_NAME, details, log_file=log_file):
         LOG.debug("Config\n%s", parameters.to_yaml())
@@ -748,7 +753,7 @@ def main() -> None:
             parameters.zone_systems.boundary_zones, parameters.localisation_area
         )
         internal_bound_path, internal_and_buffer_bound_path = write_boundary_files(
-            parameters.output_folder,
+            parameters.zones_folder,
             int_bound,
             buf_bound,
             file=parameters.output_format,
@@ -769,7 +774,7 @@ def main() -> None:
         )
 
         # Create integer zone_id for new zoning and write core zoning lookup + zoning_meta.
-        new_zones_path = parameters.output_folder / (
+        new_zones_path = parameters.zones_folder / (
             f"zoning_{parameters.localisation_area.area_name}_local_"
             f"{parameters.zone_systems.internal_zones.name}.{parameters.output_format.suffix}"
         )
@@ -869,7 +874,7 @@ def main() -> None:
                 new_zs,
                 parameters.zone_systems.weighted_centroid_zones,
                 parameters.zone_systems.oa_internal_pop_centroids,
-                parameters.output_folder,
+                parameters.zones_folder,
             )
 
         LOG.info(
