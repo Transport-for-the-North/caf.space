@@ -31,13 +31,13 @@ LOCAL_NAME = "cumbria_local"
 REFERENCE_NAME = "normits"
 
 LOOKUP_PATH = (
-    r"D:\normits\data\lookups\output"  # r"I:\NorMITs Localisation\MVP\lookups\{LOCAL_NAME}"
+    Path(r"D:\normits\data\lookups\output")  # r"I:\NorMITs Localisation\MVP\lookups\{LOCAL_NAME}"
 )
-OUTPUT_PATH = r"D:\normits\localisation\create_zoning\output"  # r"I:\NorMITs Localisation\MVP\zoning_system\{LOCAL_NAME}"
+OUTPUT_PATH = Path(r"D:\normits\localisation\create_zoning\output")  # r"I:\NorMITs Localisation\MVP\zoning_system\{LOCAL_NAME}"
 LOCAL_SHP_PATH = (
-    r"D:\normits\data\zones\cumbria_localisation_zones\zoning_cumbria_local_OA.shp"
+    Path(r"D:\normits\data\zones\cumbria_localisation_zones\zoning_cumbria_local_OA.shp")
 )
-REFERENCE_SHP_PATH = r"Y:\Data Strategy\GIS Shapefiles\NorMITs 2024 zone system\NorMITs zone\v3.3\NorMITs_zoning_v3.3.shp"
+REFERENCE_SHP_PATH = Path(r"Y:\Data Strategy\GIS Shapefiles\NorMITs 2024 zone system\NorMITs zone\v3.3\NorMITs_zoning_v3.3.shp")
 
 # paths to save final zone system
 ZONES_PATH = Path(
@@ -207,7 +207,7 @@ local_zs = TransZoneSystemInfo(
 )
 comp_zs = TransZoneSystemInfo(
     name=f"{LOCAL_NAME}_{REFERENCE_NAME}_composite",
-    shapefile=f"{OUTPUT_PATH}/{LOCAL_NAME}_{REFERENCE_NAME}_composite.shp",
+    shapefile=Path(f"{OUTPUT_PATH}/{LOCAL_NAME}_{REFERENCE_NAME}_composite.shp"),
     id_col="zone_id",
 )
 
@@ -235,7 +235,7 @@ composite_core = composite_core[["zone_id", "zone_name", "internal", "external"]
 
 config_core = localisation.CoreZoningConfig(
     name=f"{LOCAL_NAME}_{REFERENCE_NAME}_composite",
-    shapefile_path=f"{ZONES_PATH}/{LOCAL_NAME}_{REFERENCE_NAME}_composite.shp",
+    shapefile_path=Path(f"{ZONES_PATH}/{LOCAL_NAME}_{REFERENCE_NAME}_composite.shp"),
     shapefile_id_col="zone_id",
 )
 
