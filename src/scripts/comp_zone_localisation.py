@@ -24,15 +24,15 @@ from caf.space.inputs import (
 )
 
 ### CONSTANTS ###
-LOCAL_NAME = "cumbria_local"
+LOCAL_NAME = "Cumbria_local"
 REFERENCE_NAME = "normits"
 
 LOOKUP_PATH = (
-    Path(r"D:\normits\data\lookups\output")  # r"I:\NorMITs Localisation\MVP\lookups\{LOCAL_NAME}"
+    Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\lookups")
 )
-OUTPUT_PATH = Path(r"D:\normits\localisation\create_zoning\output")  # r"I:\NorMITs Localisation\MVP\zoning_system\{LOCAL_NAME}"
+OUTPUT_PATH = Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones")
 LOCAL_SHP_PATH = (
-    Path(r"D:\normits\data\zones\cumbria_localisation_zones\zoning_cumbria_local_OA.shp")
+    Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones\zoning_Cumbria_local_OA.shp")
 )
 REFERENCE_SHP_PATH = Path(r"Y:\Data Strategy\GIS Shapefiles\NorMITs 2024 zone system\NorMITs zone\v3.3\NorMITs_zoning_v3.3.shp")
 
@@ -99,14 +99,14 @@ def _fix_zoning(zoning_gdf: gpd.GeoDataFrame, merge_map: dict, id_col: str):
 ### Load lookups and spatial data ###
 # lookups
 lookup_local_normits = pd.read_csv(
-    Path(LOOKUP_PATH) / f"{LOCAL_NAME}_to_{REFERENCE_NAME}_lookup.csv"
+    Path(LOOKUP_PATH) / f"lookup_{LOCAL_NAME}_{REFERENCE_NAME}.csv"
 )
 
 # shapefiles
 local_gdf = gpd.read_file(LOCAL_SHP_PATH)
 normits_gdf = gpd.read_file(REFERENCE_SHP_PATH)
 
-new_zones_path = Path(OUTPUT_PATH) / LOCAL_NAME / f"{LOCAL_NAME}_merged_zoning.shp"
+new_zones_path = Path(OUTPUT_PATH) / "fixed" / f"{LOCAL_NAME}_merged_zoning.shp"
 if not new_zones_path.parent.exists():
     new_zones_path.parent.mkdir(parents=True, exist_ok=True)
 
