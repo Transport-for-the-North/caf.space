@@ -27,14 +27,14 @@ from caf.space.inputs import (
 LOCAL_NAME = "Cumbria_local"
 REFERENCE_NAME = "normits"
 
-LOOKUP_PATH = (
-    Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\lookups")
-)
+LOOKUP_PATH = Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\lookups")
 OUTPUT_PATH = Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones")
-LOCAL_SHP_PATH = (
-    Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones\zoning_Cumbria_local_OA.shp")
+LOCAL_SHP_PATH = Path(
+    r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones\zoning_Cumbria_local_OA.shp"
 )
-REFERENCE_SHP_PATH = Path(r"Y:\Data Strategy\GIS Shapefiles\NorMITs 2024 zone system\NorMITs zone\v3.3\NorMITs_zoning_v3.3.shp")
+REFERENCE_SHP_PATH = Path(
+    r"Y:\Data Strategy\GIS Shapefiles\NorMITs 2024 zone system\NorMITs zone\v3.3\NorMITs_zoning_v3.3.shp"
+)
 
 # paths to save final zone system
 ZONES_PATH = Path(

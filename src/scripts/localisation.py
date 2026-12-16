@@ -133,9 +133,13 @@ class ZoneLookup:
 class _Config(ctk.BaseConfig):
     """Config for running localisation zoning script."""
 
-    core_zoning_path: pydantic.DirectoryPath | None = pathlib.Path("I:/Data/Zoning Systems/core_zoning")
+    core_zoning_path: pydantic.DirectoryPath = pathlib.Path(
+        "I:/Data/Zoning Systems/core_zoning"
+    )
     output_path: pydantic.DirectoryPath
-    output_format: FileFormat | None  = FileFormat.SHAPEFILE  # this should be shapefile for use in caf.space
+    output_format: FileFormat = (
+        FileFormat.SHAPEFILE
+    )  # this should be shapefile for use in caf.space
     localisation_area: Area
     zone_systems: ZoneSystems
     lookup_additionals: Lookup | None = None
@@ -152,10 +156,7 @@ class _Config(ctk.BaseConfig):
     @functools.cached_property
     def zones_folder(self) -> pathlib.Path:
         """Folder to save outputs to."""
-        folder = (
-            self.localisation_folder
-            / "zones"
-        )
+        folder = self.localisation_folder / "zones"
         folder.mkdir(parents=True, exist_ok=True)
         return folder
 
@@ -169,10 +170,7 @@ class _Config(ctk.BaseConfig):
     @functools.cached_property
     def lookup_folder(self) -> pathlib.Path:
         """Folder to save lookup outputs to."""
-        folder = (
-            self.localisation_folder
-            / "lookups"
-        )
+        folder = self.localisation_folder / "lookups"
         folder.mkdir(parents=True, exist_ok=True)
         return folder
 
