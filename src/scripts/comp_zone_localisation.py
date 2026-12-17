@@ -27,10 +27,10 @@ from caf.space.inputs import (
 LOCAL_NAME = "Cumbria_local"
 REFERENCE_NAME = "normits"
 
-LOOKUP_PATH = Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\lookups")
-OUTPUT_PATH = Path(r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones")
+LOOKUP_PATH = Path(rf"I:\NorMITs Localisation\MVP\zoning_system\{LOCAL_NAME}isation\lookups")
+OUTPUT_PATH = Path(rf"I:\NorMITs Localisation\MVP\zoning_system\{LOCAL_NAME}isation\zones")
 LOCAL_SHP_PATH = Path(
-    r"I:\NorMITs Localisation\MVP\zoning_system\Cumbria_localisation\zones\zoning_Cumbria_local_OA.shp"
+    rf"I:\NorMITs Localisation\MVP\zoning_system\{LOCAL_NAME}isation\zones\zoning_{LOCAL_NAME}_OA.shp"
 )
 REFERENCE_SHP_PATH = Path(
     r"Y:\Data Strategy\GIS Shapefiles\NorMITs 2024 zone system\NorMITs zone\v3.3\NorMITs_zoning_v3.3.shp"
@@ -39,7 +39,7 @@ REFERENCE_SHP_PATH = Path(
 # paths to save final zone system
 ZONES_PATH = Path(
     rf"Y:\Data Strategy\GIS Shapefiles\NorMITs Localisation\{LOCAL_NAME}_{REFERENCE_NAME}_composite"
-)
+)   # Or None
 CORE_PATH = Path(
     rf"I:\Data\Zoning Systems\core_zoning\{LOCAL_NAME}_{REFERENCE_NAME}_composite"
 )
@@ -192,6 +192,9 @@ composite_gdf = composite_gdf.rename(
 
 ### Save new composite zoning system ###
 for path in [OUTPUT_PATH, ZONES_PATH]:
+    if not path:
+        continue
+
     Path(path).mkdir(parents=True, exist_ok=True)
     composite_gdf.to_file(f"{path}/{LOCAL_NAME}_{REFERENCE_NAME}_composite.shp")
 
