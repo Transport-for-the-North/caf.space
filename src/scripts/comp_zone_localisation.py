@@ -39,7 +39,7 @@ REFERENCE_SHP_PATH = Path(
 # paths to save final zone system
 ZONES_PATH = Path(
     rf"Y:\Data Strategy\GIS Shapefiles\NorMITs Localisation\{LOCAL_NAME}_{REFERENCE_NAME}_composite"
-)   # Or None
+)  # Or None
 CORE_PATH = Path(
     rf"I:\Data\Zoning Systems\core_zoning\{LOCAL_NAME}_{REFERENCE_NAME}_composite"
 )
